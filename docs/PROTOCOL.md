@@ -77,7 +77,7 @@ The Mac render path resamples the phone stream with a small drift correction (up
 
 ## 5. Security properties and limits
 
-- The master key is static and shared out-of-band (embedded in the APK and stored in `macmic.key`). Anyone holding it can complete the handshake.
+- The master key is static and shared out-of-band (embedded in the APK and stored in `macmic.key`). Anyone holding it can complete the handshake. The key bundled in the public repository and prebuilt `MacMic.apk` is a public default for trusted LANs; rotate it for private use.
 - Each session gets an independent AES-GCM key from the handshake; nonces are unique per sequence number within a session, and the 64-bit sequence space is bounded to `Int32.max` by the receiver.
 - The Mac never sends audio back to the phone. The echo reference is captured locally from the default output device and stays in memory.
 - UDP has no congestion control or reliability; the protocol is designed for a trusted local Wi-Fi/LAN link. Do not expose port 45828 to the internet.

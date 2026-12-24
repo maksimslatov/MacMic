@@ -52,26 +52,44 @@ No cloud, no accounts, no audio written to disk. Only two devices on the same LA
 ```bash
 git clone https://github.com/maksimslatov/macmic.git
 cd macmic
+./kurulum.sh
 ```
 
-### 1. Pairing key
+### One-command installer
 
-Both sides share a 256-bit key stored in `macmic.key` (base64, ignored by git). `./build-android.sh` generates it automatically if it is missing:
+`./kurulum.sh` walks through everything in order:
+
+1. Verifies Xcode Command Line Tools and required tools (`git`, `curl`, `python3`, `clang`, `swiftc`, `openssl`), installing missing Homebrew packages when needed.
+2. Checks for **BlackHole 2ch** and offers to install it with Homebrew if missing.
+3. Uses the bundled `macmic.key` and prebuilt `MacMic.apk` (or builds a fresh APK with `--rebuild-apk`). If an Android device is connected over ADB, it offers to install the APK.
+4. Builds the Mac receiver with `./build-mac.sh`.
+5. Sets **BlackHole 2ch** to **48,000 Hz** through CoreAudio.
+6. Installs `bin/macmic` into `PATH` and configures `~/.zshrc`, so typing `macmic` in a new Terminal works immediately.
+
+Options: `./kurulum.sh --rebuild-apk`, `./kurulum.sh --yes`, `./kurulum.sh --help`.
+
+> **About the bundled key and APK:** the repository ships a default `macmic.key` and a `MacMic.apk` built with that key so anyone can install and run MacMic quickly. The key is therefore **public** (it is also extractable from the APK), and this default setup is only intended for trusted LAN use. To use your own private key, stop the receiver, delete `macmic.key`, run `./build-android.sh` to build a new APK, reinstall it, and start the receiver again.
+
+### Manual installation
+
+#### 1. Pairing key
+
+Both sides share a 256-bit key stored in `macmic.key` (base64). The repository includes a default public key; `./build-android.sh` generates a fresh one automatically if the file is missing:
 
 ```bash
 # Optional manual generation (same format as the script):
 (umask 077; openssl rand -base64 32 > macmic.key)
 ```
 
-> **Keep `macmic.key` and the resulting APK private.** Anyone with the key (or the APK that embeds it) can impersonate your phone to the receiver. Never commit either file. To rotate the key, stop the receiver, delete `macmic.key`, rebuild the APK with `./build-android.sh`, reinstall it, and restart the receiver.
+> **With the default public key, audio is encrypted per session but anyone with the repository/APK can derive the key.** Switch to a private key with the rotation steps above if you need protection from other people on the same LAN. Do not commit a private key and do not share a private-key APK.
 
-### 2. Build the Android app
+#### 2. Android app
 
 ```bash
 ./build-android.sh
 ```
 
-This generates the key if needed, builds a release APK, verifies its signature when `apksigner` is available, and writes `MacMic.apk` in the project root. You can also set `MACMIC_COPY_TO=~/Downloads` to copy it elsewhere. By default the APK is signed with the local debug keystore so it can be sideloaded immediately; for a proper release key, create `android/keystore.properties`:
+This generates a key if needed, builds a release APK, verifies its signature when `apksigner` is available, and writes `MacMic.apk` in the project root. You can also set `MACMIC_COPY_TO=~/Downloads` to copy it elsewhere. By default the APK is signed with the local debug keystore so it can be sideloaded immediately; for a proper release key, create `android/keystore.properties`:
 
 ```properties
 storeFile=/absolute/path/to/release.jks
@@ -80,9 +98,9 @@ keyAlias=…
 keyPassword=…
 ```
 
-Transfer `MacMic.apk` to the phone and install it (allow installation from unknown sources). Builds are not distributed in this repository because each build embeds your own pairing key.
+A prebuilt `MacMic.apk` built from this source with the bundled default key is included in the repository root. Transfer it to the phone and install it (allow installation from unknown sources).
 
-### 3. Build the Mac receiver
+#### 3. Mac receiver
 
 ```bash
 ./build-mac.sh
@@ -90,7 +108,7 @@ Transfer `MacMic.apk` to the phone and install it (allow installation from unkno
 
 The first run downloads and builds WebRTC Audio Processing 1.3, Abseil, and RNNoise into `.build/` and `vendor/`; subsequent runs are fast. The result is `bin/macmic`. Launch it with `./MacMic.command`, or add `bin` to your `PATH` and run `macmic`.
 
-### 4. Configure BlackHole and Discord
+#### 4. Configure BlackHole and Discord
 
 1. Open **Audio MIDI Setup** and set **BlackHole 2ch** to **48,000 Hz**.
 2. In Discord (or any call app), choose **BlackHole 2ch** as the **input** device and your speakers or headphones as the **output** device.
@@ -140,7 +158,7 @@ Watch the **missing**, **late**, **underruns**, and **restarts** counters with `
 - Discovery uses Bonjour `_macmic2._udp` and local IPv4; UDP port **45828** must be reachable between devices. Do not forward this port from the internet. Guest Wi-Fi, client isolation, and VPNs can block pairing.
 - Audio is 48 kHz, 16-bit, mono PCM in 10 ms packets. Wi-Fi, the Android recording buffer, the receiver buffer, DSP, and the call app all add latency.
 - Handshake, session key derivation, packet format, and ACK details are documented in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
-- The pre-shared key lives in `macmic.key` on the Mac and is compiled into the APK at build time. Session keys are derived per connection; audio packets are encrypted with AES-GCM and authenticated with HMAC-SHA256.
+- The pre-shared key lives in `macmic.key` on the Mac and is compiled into the APK at build time. The bundled default key is public and shared by all users of the repository/APK; rotate it (delete `macmic.key` and rebuild the APK) for private use or on untrusted networks. Session keys are derived per connection; audio packets are encrypted with AES-GCM and authenticated with HMAC-SHA256.
 
 ## Building from source
 
@@ -174,6 +192,9 @@ Historical measurements and release notes are in [`CHANGELOG.md`](CHANGELOG.md).
 ## Project layout
 
 ```
+kurulum.sh               One-command installer: prerequisites, APK/key, build, audio setup, PATH
+MacMic.apk               Prebuilt Android APK using the bundled default key
+macmic.key               Default shared pairing key (public; rotate for private use)
 Audio.h / Audio.m        CoreAudio output, system tap, RNNoise/AEC mixing, strict gating
 Continuity.h             Pitch-based short-gap concealment (48 kHz mono PCM)
 Echo.h / Echo.cpp        WebRTC AEC3 wrapper and tuned echo-control factory
@@ -192,18 +213,19 @@ licenses/                Third-party license texts
 MacMic, Android telefonu Mac için düşük gecikmeli ve şifreli bir mikrofona dönüştürür. Ses yalnızca yerel ağda kalır; bulut veya hesap gerekmez.
 
 1. Depoyu klonlayın: `git clone https://github.com/maksimslatov/macmic.git && cd macmic`.
-2. Android uygulamasını derleyin: `./build-android.sh`. Bu komut gerekirse `macmic.key` dosyasını otomatik üretir, imzalı `MacMic.apk` oluşturur ve `MacMic.apk` dosyasını proje köküne kopyalar. APK'yı telefonunuza aktarıp kurun (Android 7 veya üzeri).
-3. Mac alıcısını derleyin: `./build-mac.sh`. Ardından Terminal'de `macmic` yazın veya `MacMic.command` dosyasını açın. Aynı anda tek alıcı çalıştırın.
-4. Telefonda **Başlat**'a dokunun ve mikrofon iznini verin. Mac'te istenirse Terminal'e sistem sesini yakalama izni verin; izni değiştirdikten sonra Terminal'i yeniden açmanız gerekebilir.
-5. Discord'da giriş için **BlackHole 2ch**, çıkış için hoparlörünüzü veya kulaklığınızı seçin. Mac'in varsayılan çıkışı da aynı fiziksel cihaz olsun. Çıkışa BlackHole'u veya onu içeren çoklu çıkış aygıtını seçmeyin. BlackHole 2ch'yi Ses MIDI Ayarları'nda **48.000 Hz** yapın.
-6. Mac'te ses çalarken Terminal'de **Mac çıkış sesi doğrulandı** mesajını görün. Bitirince telefonda **Durdur**'a dokunun, Mac'te **Ctrl+C** ile çıkın.
+2. Tek komutla kurun: `./kurulum.sh`. Bu komut araçları ve BlackHole 2ch'yi kontrol eder, gerekirse kurar, Mac alıcısını derler, BlackHole'u 48 kHz yapar ve `macmic` komutunu Terminal'e ekler.
+3. `./kurulum.sh` kullanmak istemezseniz: `./build-mac.sh` ile alıcıyı derleyin ve repodaki hazır `MacMic.apk` dosyasını telefona kurun (veya kendi anahtarınızla `./build-android.sh` çalıştırın).
+4. Yeni bir Terminal açın ve `macmic` yazın (veya `MacMic.command` dosyasını açın). Aynı anda tek alıcı çalıştırın.
+5. Telefonda **Başlat**'a dokunun ve mikrofon iznini verin. Mac'te istenirse Terminal'e sistem sesini yakalama izni verin; izni değiştirdikten sonra Terminal'i yeniden açmanız gerekebilir.
+6. Discord'da giriş için **BlackHole 2ch**, çıkış için hoparlörünüzü veya kulaklığınızı seçin. Mac'in varsayılan çıkışı da aynı fiziksel cihaz olsun. Çıkışa BlackHole'u veya onu içeren çoklu çıkış aygıtını seçmeyin. BlackHole 2ch'yi Ses MIDI Ayarları'nda **48.000 Hz** yapın.
+7. Mac'te ses çalarken Terminal'de **Mac çıkış sesi doğrulandı** mesajını görün. Bitirince telefonda **Durdur**'a dokunun, Mac'te **Ctrl+C** ile çıkın.
 
 Ayrıntılı komutlar ve sorun giderme adımları için yukarıdaki İngilizce bölümlere bakın:
 
 - Müzik ve konuşma aynı anda: normal `macmic` kullanın. `--strict` hoparlör sesi varken mikrofonu bilerek kapatır.
 - Tanılama: `macmic --stats` (seviyeler, paket kaybı, sıra değişimi, tampon) ve `macmic --check` (telefonsuz 5 saniyelik ses yolu denetimi).
 - Yankı sürüyorsa: kulaklıkla deneyin, Discord çıkışını ve diğer uygulamaları kontrol edin, doğrudan BlackHole'a yazan uygulamaları kapatın.
-- Anahtarı değiştirmek için: alıcıyı durdurun, `macmic.key` dosyasını silin, `./build-android.sh` ile yeni APK üretip yeniden kurun ve alıcıyı yeniden başlatın.
+- Anahtarı değiştirmek için: alıcıyı durdurun, `macmic.key` dosyasını silin, `./build-android.sh` ile yeni APK üretip yeniden kurun ve alıcıyı yeniden başlatın. Repodaki varsayılan `macmic.key` herkese açık olduğu için özel kullanımda mutlaka kendi anahtarınızı üretin.
 
 ## License
 

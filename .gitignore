@@ -1,7 +1,9 @@
 .build/
 bin/
 *.apk
+!MacMic.apk
 *.key
+!macmic.key
 *.keystore
 *.jks
 keystore.properties
