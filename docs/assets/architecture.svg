@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-label="MacMic architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071416"/>
+      <stop offset="1" stop-color="#0a1d1f"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#68edd0" fill-opacity="0.08"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#68edd0"/>
+    </marker>
+    <marker id="arrowDim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#557a7b"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font: 700 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #f1f9f8; }
+    .subtitle { font: 500 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #a1babb; }
+    .h { font: 700 19px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #f1f9f8; }
+    .t { font: 500 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #a1babb; }
+    .m { font: 600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #68edd0; letter-spacing: .06em; }
+  </style>
+
+  <rect width="1280" height="700" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="700" rx="24" fill="url(#dots)"/>
+
+  <text x="48" y="62" class="title">MacMic signal path</text>
+  <text x="48" y="92" class="subtitle">All audio stays on the local network and never touches disk.</text>
+
+  <rect x="148" y="150" width="120" height="80" rx="20" fill="#173c3c" stroke="#68edd0"/>
+  <text x="208" y="185" text-anchor="middle" class="h">Phone mic</text>
+  <text x="208" y="207" text-anchor="middle" class="t">48 kHz mono</text>
+
+  <path d="M268 190H388" stroke="#68edd0" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="328" y="176" text-anchor="middle" class="m">10 ms PCM</text>
+
+  <rect x="388" y="130" width="210" height="120" rx="22" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.5" filter="url(#shadow)"/>
+  <text x="493" y="166" text-anchor="middle" class="m">ANDROID APP</text>
+  <text x="493" y="196" text-anchor="middle" class="h">Encrypt + send</text>
+  <text x="493" y="220" text-anchor="middle" class="t">AES-128-GCM · UDP</text>
+
+  <path d="M598 190H768" stroke="#68edd0" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="683" y="176" text-anchor="middle" class="m">UDP 45828 (local Wi-Fi)</text>
+  <text x="683" y="212" text-anchor="middle" class="t">Bonjour _macmic2._udp</text>
+
+  <rect x="768" y="130" width="210" height="120" rx="22" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.5" filter="url(#shadow)"/>
+  <text x="873" y="166" text-anchor="middle" class="m">MAC RECEIVER</text>
+  <text x="873" y="196" text-anchor="middle" class="h">Decrypt + order</text>
+  <text x="873" y="220" text-anchor="middle" class="t">Playout · Continuity</text>
+
+  <path d="M978 190H1088" stroke="#68edd0" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1033" y="176" text-anchor="middle" class="m">960 B / 10 ms</text>
+
+  <rect x="1088" y="180" width="0" height="0"/>
+
+  <rect x="768" y="330" width="210" height="128" rx="22" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.5" filter="url(#shadow)"/>
+  <text x="873" y="366" text-anchor="middle" class="m">DSP ON MAC</text>
+  <text x="873" y="396" text-anchor="middle" class="h">AEC3 + RNNoise</text>
+  <text x="873" y="420" text-anchor="middle" class="t">Echo cancellation</text>
+  <text x="873" y="438" text-anchor="middle" class="t">Noise suppression</text>
+
+  <path d="M873 310V330" stroke="#68edd0" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="1080" y="330" width="152" height="128" rx="22" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.5" filter="url(#shadow)"/>
+  <text x="1156" y="366" text-anchor="middle" class="m">OUTPUT</text>
+  <text x="1156" y="396" text-anchor="middle" class="h">BlackHole</text>
+  <text x="1156" y="418" text-anchor="middle" class="h">2ch</text>
+  <text x="1156" y="440" text-anchor="middle" class="t">→ Discord</text>
+
+  <path d="M978 394H1080" stroke="#68edd0" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="1029" y="380" text-anchor="middle" class="m">clean mic</text>
+
+  <rect x="388" y="330" width="210" height="128" rx="22" fill="#0d1c1f" stroke="#557a7b" stroke-dasharray="6 6"/>
+  <text x="493" y="366" text-anchor="middle" class="m">SYSTEM TAP</text>
+  <text x="493" y="396" text-anchor="middle" class="h">Default output</text>
+  <text x="493" y="420" text-anchor="middle" class="t">CoreAudio process tap</text>
+  <text x="493" y="438" text-anchor="middle" class="t">local reference only</text>
+
+  <path d="M598 394H768" stroke="#557a7b" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrowDim)"/>
+  <text x="683" y="380" text-anchor="middle" class="t">echo reference</text>
+
+  <rect x="48" y="560" width="1184" height="100" rx="22" fill="#0b1f21" stroke="#68edd0" stroke-opacity="0.25"/>
+  <text x="80" y="596" class="m">DESIGN HIGHLIGHTS</text>
+  <text x="80" y="624" class="t">• Independent clocks are aligned in the receiver; jitter and reordering are handled without dropping speech.</text>
+  <text x="80" y="646" class="t">• The echo reference is tapped in-memory and never sent to the phone. Strict mode mutes the microphone while the speaker is active.</text>
+
+  <text x="1232" y="660" text-anchor="end" class="t" opacity="0.6">macmic</text>
+</svg>

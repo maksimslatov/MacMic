@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.MacMic" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">#68EDD0</item>
+        <item name="colorOnPrimary">#092624</item>
+        <item name="android:windowBackground">#091518</item>
+        <item name="android:statusBarColor">#091518</item>
+        <item name="android:navigationBarColor">#091518</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

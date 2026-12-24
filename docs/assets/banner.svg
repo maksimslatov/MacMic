@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="MacMic — low-latency encrypted microphone bridge for macOS and Android">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071416"/>
+      <stop offset="0.55" stop-color="#0b2426"/>
+      <stop offset="1" stop-color="#09191b"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#68edd0"/>
+      <stop offset="1" stop-color="#3bc9b5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#68edd0" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#68edd0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#68edd0" stroke-opacity="0.055"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+
+  <g opacity="0.9" transform="translate(760 0)">
+    <g stroke="url(#mint)" stroke-width="4" stroke-linecap="round">
+      <line x1="0" y1="180" x2="0" y2="180"/>
+      <line x1="28" y1="160" x2="28" y2="200"/>
+      <line x1="56" y1="140" x2="56" y2="220"/>
+      <line x1="84" y1="120" x2="84" y2="240"/>
+      <line x1="112" y1="150" x2="112" y2="210"/>
+      <line x1="140" y1="110" x2="140" y2="250"/>
+      <line x1="168" y1="136" x2="168" y2="224"/>
+      <line x1="196" y1="96" x2="196" y2="264"/>
+      <line x1="224" y1="128" x2="224" y2="232"/>
+      <line x1="252" y1="152" x2="252" y2="208"/>
+      <line x1="280" y1="118" x2="280" y2="242"/>
+      <line x1="308" y1="146" x2="308" y2="214"/>
+      <line x1="336" y1="170" x2="336" y2="190"/>
+      <line x1="364" y1="132" x2="364" y2="228"/>
+      <line x1="392" y1="108" x2="392" y2="252"/>
+      <line x1="420" y1="150" x2="420" y2="210"/>
+      <line x1="448" y1="162" x2="448" y2="198"/>
+    </g>
+    <g stroke="#68edd0" stroke-width="8" stroke-linecap="round" opacity="0.22" filter="url(#soft)">
+      <line x1="140" y1="130" x2="140" y2="230"/>
+      <line x1="196" y1="116" x2="196" y2="244"/>
+      <line x1="364" y1="142" x2="364" y2="218"/>
+    </g>
+  </g>
+
+  <g transform="translate(72 96)">
+    <rect x="0" y="0" width="54" height="54" rx="16" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.5"/>
+    <path d="M27 13a7 7 0 0 0-7 7v8a7 7 0 0 0 14 0v-8a7 7 0 0 0-7-7z" fill="#68edd0"/>
+    <path d="M16 27v2a11 11 0 0 0 22 0v-2M27 40v5M20 45h14" fill="none" stroke="#68edd0" stroke-width="2.6" stroke-linecap="round"/>
+
+    <text x="74" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" fill="#f1f9f8" letter-spacing="-1.5">MacMic</text>
+    <text x="2" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#a1babb">Low-latency, encrypted microphone bridge</text>
+    <text x="2" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500" fill="#a1babb">between Android and macOS — built for Discord.</text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">
+      <rect x="2" y="164" width="170" height="34" rx="17" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.35"/>
+      <circle cx="22" cy="181" r="4" fill="#68edd0"/>
+      <text x="36" y="186" fill="#68edd0">48 kHz · 10 ms frames</text>
+      <rect x="184" y="164" width="150" height="34" rx="17" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.35"/>
+      <circle cx="204" cy="181" r="4" fill="#68edd0"/>
+      <text x="218" y="186" fill="#68edd0">AES-GCM · HMAC</text>
+      <rect x="346" y="164" width="210" height="34" rx="17" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.35"/>
+      <circle cx="366" cy="181" r="4" fill="#68edd0"/>
+      <text x="380" y="186" fill="#68edd0">WebRTC AEC3 + RNNoise</text>
+    </g>
+  </g>
+</svg>

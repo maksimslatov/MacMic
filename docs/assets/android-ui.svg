@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="820" viewBox="0 0 460 820" role="img" aria-label="MacMic Android app interface preview">
+  <defs>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2527"/>
+      <stop offset="1" stop-color="#071416"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cf2da"/>
+      <stop offset="1" stop-color="#57dcc6"/>
+    </linearGradient>
+    <filter id="phoneShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .app { font: 800 38px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #f1f9f8; }
+    .tag { font: 600 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #68edd0; letter-spacing: 2.4px; }
+    .status { font: 700 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #f1f9f8; }
+    .hint { font: 500 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #a1babb; }
+    .btn { font: 700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #091d20; }
+    .foot { font: 500 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #a1babb; }
+  </style>
+
+  <rect x="40" y="30" width="380" height="760" rx="52" fill="#132c2e" stroke="#275355" stroke-width="3" filter="url(#phoneShadow)"/>
+  <rect x="52" y="42" width="356" height="736" rx="42" fill="url(#phone)"/>
+  <rect x="172" y="58" width="116" height="24" rx="12" fill="#061113"/>
+
+  <text x="230" y="144" text-anchor="middle" class="app">MacMic</text>
+  <text x="230" y="176" text-anchor="middle" class="tag">WI-FI / 48 kHz / MONO</text>
+
+  <g transform="translate(230 268)">
+    <rect x="-58" y="-58" width="116" height="116" rx="34" fill="#0d2b2c" stroke="#68edd0" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M0 -30a15 15 0 0 0-15 15v18a15 15 0 0 0 30 0v-18A15 15 0 0 0 0 -30z" fill="#68edd0"/>
+    <path d="M-23 0v5a23 23 0 0 0 46 0v-5M0 28v11M-15 39h30" fill="none" stroke="#68edd0" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(92 390)" stroke="#68edd0" stroke-width="5" stroke-linecap="round" opacity="0.95">
+    <line x1="0" y1="20" x2="0" y2="20"/>
+    <line x1="13" y1="13" x2="13" y2="27"/>
+    <line x1="26" y1="4" x2="26" y2="36"/>
+    <line x1="39" y1="-8" x2="39" y2="48"/>
+    <line x1="52" y1="2" x2="52" y2="38"/>
+    <line x1="65" y1="-16" x2="65" y2="56"/>
+    <line x1="78" y1="6" x2="78" y2="34"/>
+    <line x1="91" y1="-4" x2="91" y2="44"/>
+    <line x1="104" y1="10" x2="104" y2="30"/>
+    <line x1="117" y1="1" x2="117" y2="39"/>
+    <line x1="130" y1="-10" x2="130" y2="50"/>
+    <line x1="143" y1="5" x2="143" y2="35"/>
+    <line x1="156" y1="12" x2="156" y2="28"/>
+    <line x1="169" y1="-2" x2="169" y2="42"/>
+    <line x1="182" y1="-12" x2="182" y2="52"/>
+    <line x1="195" y1="4" x2="195" y2="36"/>
+    <line x1="208" y1="-6" x2="208" y2="46"/>
+    <line x1="221" y1="8" x2="221" y2="32"/>
+    <line x1="234" y1="12" x2="234" y2="28"/>
+    <line x1="247" y1="0" x2="247" y2="40"/>
+    <line x1="260" y1="-9" x2="260" y2="49"/>
+    <line x1="273" y1="8" x2="273" y2="32"/>
+  </g>
+
+  <text x="230" y="486" text-anchor="middle" class="status">Hazır</text>
+  <text x="230" y="530" text-anchor="middle" class="hint">Mac'te Terminal'e macmic yazın.</text>
+  <text x="230" y="556" text-anchor="middle" class="hint">Aynı Wi-Fi ağında Başlat'a dokunun.</text>
+
+  <rect x="92" y="606" width="276" height="66" rx="21" fill="url(#btn)"/>
+  <text x="230" y="648" text-anchor="middle" class="btn">Başlat</text>
+
+  <text x="230" y="716" text-anchor="middle" class="foot">Şifreli yerel bağlantı</text>
+</svg>
